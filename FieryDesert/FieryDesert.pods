@@ -201,7 +201,7 @@ $.items.push(context.createItem('tear'));
 $.items.push(context.createItem('boomerang'));[/script][/p][p][clicker]if (!$.itemsSelected) {
   context.showItemTransferDialog($.inventory, $.items, 'Inventory', 'Items', `You can select ${player.carryLimit} items`, 'Items',
     function(result) {
-      if ($.result) {
+      if (result) {
         $.inventory = result.leftItems;
       }
     },
@@ -496,9 +496,8 @@ $.winEpisode = 381;[/script][/p][p][embed value='Battle' /][/p]</Text>
       <Text>[p]Resolutely, you untie all three knots of the handkerchief. In the next instant, a great gust of wind snatches it from your hand. The caravan disappears into a sandy cloud, and the roar of the storm drowns out the desperate shouts of the merchants.[/p][p]Impenetrable darkness has fallen. A sudden leap of the frightened camel throws you off the saddle. Half-dazed, you struggle to rise amidst the furious sand whirlwind.[/p][p][embed value='FateRoll' /][/p][p][if]return $.result &amp;lt;= 8;[/if][link target='272'](continue)[/link][else /][link target='245'](continue)[/link][endif /][/p]</Text>
     </Episode>
     <Episode Id="272" IsMarked="true" Location="282.5;502.5">
-      <Text>[p]Deafened by the infernal howl of the wind, you fall to your knees. Heaps of sand bury you. You struggle out with desperate effort and, coughing, try to catch your breath, but it seems there's no air around, only dust. You must not lose consciousness [symbol value='ndash' /] that is certain doom! The sand covers you again [symbol value='ndash' /] up to your waist, to your chest[symbol value='hellip' /] You don't even know how you manage to wrench yourself from its cruel grip.[/p][p]And suddenly the storm subsides as if by miracle. Powerlessly, you lie on your back and rest for a long time after the exhausting battle. When you come to your senses, your first clear thought is of the backpack. Fortunately, it's still on your shoulders. But under the force of the storm, the strap has torn and one of the items has disappeared [symbol value='ndash' /] the top one, that is, the one last on the list.[script]if (player.itemOrder.length &amp;gt; 0) {
-  const lastItemId = player.itemOrder&amp;ob;0&amp;cb;;
-  context.removeItem(player, lastItemId, 1);
+      <Text>[p]Deafened by the infernal howl of the wind, you fall to your knees. Heaps of sand bury you. You struggle out with desperate effort and, coughing, try to catch your breath, but it seems there's no air around, only dust. You must not lose consciousness [symbol value='ndash' /] that is certain doom! The sand covers you again [symbol value='ndash' /] up to your waist, to your chest[symbol value='hellip' /] You don't even know how you manage to wrench yourself from its cruel grip.[/p][p]And suddenly the storm subsides as if by miracle. Powerlessly, you lie on your back and rest for a long time after the exhausting battle. When you come to your senses, your first clear thought is of the backpack. Fortunately, it's still on your shoulders. But under the force of the storm, the strap has torn and one of the items has disappeared [symbol value='ndash' /] the top one, that is, the one last on the list.[script]if (player.items.length &amp;gt; 0) {
+  context.removeItem(player, player.items.at(-1).id, 1);
 }[/script][/p][p][link target='359'](continue)[/link][/p]</Text>
     </Episode>
     <Episode Id="245" IsMarked="true" Location="302.5;502.5">
@@ -935,9 +934,8 @@ $.winEpisode = 66;[/script][/p][p][embed value='Battle' /][/p]</Text>
       <Text>[p]Despite the early hour, the market is lively. For now, there are more traders than buyers, so you quickly arrange the deal. For just 6 gold coins, you acquire three splendid horses and soon leave the city on the road to Meanor.[script]context.removeItem(player, 'gold', 6);[/script][/p][p][link target='212'](continue)[/link][/p]</Text>
     </Episode>
     <Episode Id="221" IsMarked="true" Location="587.5;282.5">
-      <Text>[p]Suddenly, the entire charred wall collapses outward. You fly through the flames and land heavily on the cobblestones in front of the inn. Pano and Boril jump down beside you. You rise and groan in pain [symbol value='mdash' /] your leg is sprained from the fall. You lose [tag]minus:return 2;[/tag] health points.[script]return context.reducePlayerLife(2);[/script][/p][p]You move away from the fire. When you stop to adjust your backpack, you discover that the top item (the last one on the list) is missing.[script]if (player.itemOrder.length &amp;gt; 0) {
-  const lastItemId = player.itemOrder&amp;ob;0&amp;cb;;
-  context.removeItem(player, lastItemId, 1);
+      <Text>[p]Suddenly, the entire charred wall collapses outward. You fly through the flames and land heavily on the cobblestones in front of the inn. Pano and Boril jump down beside you. You rise and groan in pain [symbol value='mdash' /] your leg is sprained from the fall. You lose [tag]minus:return 2;[/tag] health points.[script]return context.reducePlayerLife(2);[/script][/p][p]You move away from the fire. When you stop to adjust your backpack, you discover that the top item (the last one on the list) is missing.[script]if (player.items.length &amp;gt; 0) {
+  context.removeItem(player, player.items.at(-1).id, 1);
 }[/script][/p][p][link target='50'](continue)[/link][/p]</Text>
     </Episode>
     <Episode Id="42" IsMarked="true" Location="567.5;262.5">
@@ -1506,9 +1504,8 @@ $.winEpisode = 420;[/script][/p][p][embed value='Battle' /][/p]</Text>
       <Text>Before you can react, the stone crashes onto you and you plunge headlong toward the tiles in front of the palace. Alas! Your adventure ends perhaps mere minutes before the decisive battle.</Text>
     </Episode>
     <Episode Id="409" IsMarked="true" Location="232.5;942.5">
-      <Text>[p]You press against the wall and manage to hold on, though the stone hits your backpack. Out of the corner of your eye, you notice how the most pitiful magical item flies out [symbol value='ndash' /] the one that's last on the list.[script]if (player.itemOrder.length &amp;gt; 0) {
-  const lastItemId = player.itemOrder&amp;ob;0&amp;cb;;
-  context.removeItem(player, lastItemId, 1);
+      <Text>[p]You press against the wall and manage to hold on, though the stone hits your backpack. Out of the corner of your eye, you notice how the most pitiful magical item flies out [symbol value='ndash' /] the one that's last on the list.[script]if (player.items.length &amp;gt; 0) {
+  context.removeItem(player, player.items.at(-1).id, 1);
 }[/script][/p][p]With doubled determination, you continue climbing and soon slip through the open window. You find yourself in a spacious, dim hall. Before you rises a complex maze of glass tubes and vessels, through which countless pulsating lights dance. There is something hypnotic about their flickering. A sudden realization flashes through your mind [symbol value='ndash' /] dreams! These must be the stolen dreams.[/p][p]In front of the enormous glass apparatus stands a tall, gaunt man, dressed in a long black robe with wide sleeves. Even though you approach silently, he senses your presence and turns his head. His face could be considered beautiful [symbol value='ndash' /] a high pale forehead, long black hair, an eagle-like nose, and elegant thin lips. But evil has left its mark in the dark eyes, filled with hatred.[/p][p][link target='230'](continue)[/link][/p]</Text>
     </Episode>
     <Episode Id="397" IsMarked="true" Location="192.5;1002.5">
