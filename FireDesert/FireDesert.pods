@@ -1311,7 +1311,7 @@ $.winEpisode = 227;[/script][/p][p][embed value='Battle' /][/p]</Text>
       <Text>[p][image source='23' title='' hspace='0' vspace='0' align='right' width='476' height='630' /]Въздишка на изумление се разнася над тълпата по трибуните, когато се отправяш към най-опасния противник. Драконът те оглежда с малките си злобни очички и изведнъж от устата му излита дълга струя червени пламъци.[/p][p][link target='285']Ако решиш да се биеш срещу него с меча[/link].[br /][tag]item:return context.getItem('flask');[/tag] [link target='script:298' script='context.removeItem(player, &amp;apos;flask&amp;apos;, 1); return 298;' condition='return player.getItem(&amp;apos;flask&amp;apos;);']Ако имаш в раницата си бездънна манерка и искаш да провериш дали тя няма да изгаси огнената паст на чудовището[/link].[/p]</Text>
     </Episode>
     <Episode Id="92" IsMarked="true" Location="647.5;882.5">
-      <Text>[p]Василискът пълзи към теб. Горе на трибуните тълпата е затаила дъх. Отскачаш настрани, защото знаеш, че не бива да позволиш на зловещия поглед да те докосне. После надигаш меча.[script]context.startBattle('basikisk2');
+      <Text>[p]Василискът пълзи към теб. Горе на трибуните тълпата е затаила дъх. Отскачаш настрани, защото знаеш, че не бива да позволиш на зловещия поглед да те докосне. После надигаш меча.[script]context.startBattle('basilisk2');
 $.hitEpisode = 68;
 $.winEpisode = 2;[/script][/p][p][embed value='Battle' /][/p]</Text>
     </Episode>
