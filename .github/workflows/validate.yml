@@ -1,0 +1,23 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      # The validator is part of the server image. Its repository is private, so it can't be checked
+      # out here. The scenarios are only read, and their scripts are never run.
+      - name: Validate the scenarios
+        run: >
+          docker run --rm --network none --volume "$GITHUB_WORKSPACE:/scenarios:ro"
+          mepemotrarial/pod-server:latest src/cli/pod.js validate /scenarios

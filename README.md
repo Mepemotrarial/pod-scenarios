@@ -9,3 +9,13 @@ docker-compose up
 ```
 
 The command requires [docker and docker compose](https://docs.docker.com/compose/).
+
+## Checking the scenarios
+
+Every pull request is checked for broken links, missing images, markup that doesn't parse and mistakes in scripts. To run the same check yourself, run this command from within the pod-scenarios folder:
+
+```bash
+docker run --rm --pull always -v "$PWD:/scenarios:ro" mepemotrarial/pod-server:latest src/cli/pod.js validate /scenarios
+```
+
+Errors make the check fail. Warnings don't.
